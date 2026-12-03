@@ -2,12 +2,21 @@
 
 package org.perdigao.dto;
 
+import org.eclipse.microprofile.openapi.annotations.media.Schema;
+
+@Schema(name = "CadastrarJogadorDTO", description = "Representa dados apra cadastro de um jogador")
 public class CadastrarJogadorDTO {
 
     // atributos
+    @Schema(description = "Nome principal do jogador", examples= "Cristiano Ronaldo")
     public String nome;
+
+    @Schema(description = "nacionalidade do jogador", examples="Português")
     public String nacionalidade;
+
+    @Schema(description = "Posição em campo do jogador", examples = "ATA")
     public String posicao;
+    @Schema(description = "Número da camisa no clube", examples = "7")
     public Integer numeroCamisa;
 
     // construtor

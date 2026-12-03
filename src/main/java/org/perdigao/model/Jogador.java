@@ -2,8 +2,11 @@
 package org.perdigao.model;
 
 
+import org.eclipse.microprofile.openapi.annotations.media.Schema;
+
 public class Jogador {
     public Long id;
+
     public String nome;
     public String nacionalidade;
     public String posicao;
