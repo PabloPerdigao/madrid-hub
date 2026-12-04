@@ -1,21 +1,33 @@
 // Jogador.java — representa o modelo para criar o jogador.
-package org.perdigao.model;
+package org.perdigao.entity;
 
 
-import org.eclipse.microprofile.openapi.annotations.media.Schema;
+import jakarta.persistence.*;
 
-public class Jogador {
+@Entity
+@Table(name = "jogador")
+public class JogadorEntity {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name="id_jogador")
     public Long id;
 
+    @Column(name="nome_completo")
     public String nome;
+
     public String nacionalidade;
+
+    @Column(name = "posicao_campo", length = 3)
     public String posicao;
+
+    @Column(name = "numero_camisa")
     public Integer numeroCamisa;
 
-    public Jogador() {
+    public JogadorEntity() {
 
     }
-    public Jogador(Long id, String nome, String nacionalidade, String posicao, Integer numeroCamisa) {
+    public JogadorEntity(Long id, String nome, String nacionalidade, String posicao, Integer numeroCamisa) {
         this.id = id;
         this.nome = nome;
         this.nacionalidade = nacionalidade;
