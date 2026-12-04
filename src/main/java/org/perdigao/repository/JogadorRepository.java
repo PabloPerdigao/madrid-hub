@@ -5,6 +5,6 @@ import io.quarkus.hibernate.orm.panache.PanacheRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import org.perdigao.entity.JogadorEntity;
 
-@ApplicationScoped
+@ApplicationScoped // uma única instânica compartilhada na aplicação
 public class JogadorRepository implements PanacheRepository<JogadorEntity> {
 }

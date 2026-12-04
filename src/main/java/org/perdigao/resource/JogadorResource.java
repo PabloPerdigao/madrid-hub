@@ -72,12 +72,17 @@ public class JogadorResource {
     @Path("/{id}")
     @Tag(name = "Busca Jogador por ID")
     @Operation(summary = "Busca jogador por ID", description = "GET - Busca jogador em lista dos que forma cadastrados pelo parâmetro ID")
-    public JogadorEntity buscarjogadorPorId(@PathParam("id") Long id) {
-
+    @APIResponse(responseCode = "200", description = "Jogador encontrado")
+    @APIResponse(responseCode = "404", description = "Jogador não encontrado")
+    public Response buscarjogadorPorId(@PathParam("id") Long id) {
 
         Optional<JogadorEntity> jogador = jogadorRepository.findByIdOptional(id);
 
-        return jogador.get();
+        if(jogador.isEmpty()) {
+          return Response.status(Response.Status.NOT_FOUND).build();
+        }
+
+        return Response.ok(jogador.get()).build();
 
     }
 
@@ -114,11 +119,15 @@ public class JogadorResource {
     @Operation(summary = "Busca jogador por ID", description = "Busca Jogador cadastrado por ID passado como parâmetro na URL")
     @APIResponse(responseCode = "204", description = "Jogador excluído")
     @APIResponse(responseCode = "404", description = "Jogador não encontrado")
-    public JogadorEntity deletarJogadorPorId(@PathParam("id") Long id) {
+    public Response deletarJogadorPorId(@PathParam("id") Long id) {
         boolean jogadorRemovido = jogadorRepository.deleteById(id);
 
+        if(!jogadorRemovido) {
+            return Response.status(Response.Status.NOT_FOUND).build();
+        }
 
-        return jogadorRepository.findByIdOptional(id).get();
+        return Response.noContent().build();
+
     }
 
 }
